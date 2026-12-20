@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MobiFlix-style colors -->
+    <color name="app_background_color">#18181E</color>
+    <color name="nav_item_app">#FFFFFF</color>
+    <color name="color_control_background">#26A69A</color>
+    <color name="color_primary">#4DE0D7</color>
+    <color name="color_primary_dark">#027598</color>
+    <color name="color_on_primary">#FFFFFF</color>
+    <color name="color_on_surface">#FFFFFF</color>
+    <color name="abc_button_background_material_dark">#18181E</color>
+    <color name="abc_button_background_material_light">#FFFFFF</color>
+    <color name="material_card_view_background_color">#1E2129</color>
+    <color name="colorPrimary">#4DE0D7</color>
+    <color name="colorPrimaryDark">#027598</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorSurface">#18181E</color>
+    <color name="colorOnSurface">#FFFFFF</color>
+    <color name="android_white">#FFFFFF</color>
+    <color name="android_black">#000000</color>
+</resources>
