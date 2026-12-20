@@ -1,0 +1,57 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    env:
+      ANDROID_SDK_URL: "https://dl.google.com/android/repository/commandlinetools-linux-10406996_latest.zip"
+      ANDROID_NDK_VERSION: "26.1.10909125"
+      JDK_VERSION: "21"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Accept Android licenses
+        run: |
+          mkdir -p $ANDROID_HOME/cmdline-tools/latest
+          unzip -q $ANDROID_SDK_URL -d $ANDROID_HOME/cmdline-tools/latest
+          mkdir -p $ANDROID_HOME/emulator
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-33" "platform-tools" "build-tools;33.0.2"
+
+      - name: Set up Android NDK
+        run: |
+          ANDROID_NDK=$(find $ANDROID_HOME -name "android-ndk-*" -type d | head -1)
+          if [ -z "$ANDROID_NDK" ]; then
+            echo "Downloading NDK..."
+            NDK_URL="https://dl.google.com/android/repository/android-ndk-${ANDROID_NDK_VERSION}-linux.zip"
+            wget -q "$NDK_URL" -O ndk.zip
+            unzip -q ndk.zip -d $ANDROID_HOME/
+            ANDROID_NDK=$(find $ANDROID_HOME -name "android-ndk-*" -type d | head -1)
+          fi
+          echo "ANDROID_NDK=$ANDROID_NDK" >> $GITHUB_ENV
+
+      - name: Build with Gradle
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease --no-daemon -Dkotlin.dsl.dependencies.inline.all=true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: merged-apk
+          path: /tmp/merged_streamflix/app/build/outputs/apk/release/app-release.apk
